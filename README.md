@@ -31,6 +31,12 @@ A custom-built arcade racing simulation that challenges players to master high-s
 * **Dynamic Camera Viewport**: The 2D Practice Mode implements a framerate-independent camera that renders the entire world to an invisible, off-screen bitmap buffer. It then calculates a target offset vector clamped to the boundaries of the map and renders a zoomed viewport of the buffer directly to the player's screen.
 * **Algorithmic GPS Minimap**: The top-down HUD minimap is not a static image. It is mathematically plotted during initialization by iterating through the 5,000 track segments, applying sine/cosine to the global angle, and strictly scaling the resulting point cloud into a 150x150 pixel overlay.
 
+### 📐 System Architecture (UML)
+
+The project utilizes strong object-oriented encapsulation, cleanly separating Game State Management, UI/HUD, 3D Entity Logic, and Camera Systems.
+
+![UML Architecture Diagram](uml_diagram.png)
+
 ## 🎮 Controls
 
 ### Main Menu
