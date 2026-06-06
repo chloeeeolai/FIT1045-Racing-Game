@@ -21,11 +21,15 @@ A custom-built arcade racing simulation that challenges players to master high-s
 * **Multi-Layered Parallax Background**: Experience a profound sense of depth with a sky, mountain, and hill background that scrolls seamlessly in response to your steering input.
 * **State Serialization (Save/Load)**: Pause the action at any time to permanently save the exact state of the 3D world (coordinates, coins, active enemies, lives) to a JSON file and resume your race flawlessly at a later time.
 
-## 🛠️ Technical Highlights
+## 🛠️ Under the Hood (Technical Mechanics)
 
-* **Custom Memory Management**: Uses a custom-built, generic `dynamic_array<T>` template class to manage heap memory allocation for the 5,000 track segments without relying on standard library vectors.
-* **Pseudo-3D Projection**: Mathematical rendering loop utilizing the Painter's Algorithm and field-of-view scaling to draw 2D quadrilaterals that simulate a 3D environment.
-* **Object-Oriented Architecture**: Cleanly separates Game State Management, UI/HUD, 3D Entity Logic, and Camera Systems.
+* **Pseudo-3D Perspective Mathematics**: The 3D racing mode abandons traditional Z-buffer rendering for a mathematical projection algorithm. Every frame, the engine loops through thousands of `Line` structs, calculates the depth delta between the camera and the segment (`z_diff`), and applies a perspective divide (`scale = 0.84 / z_diff`) to map absolute 3D world coordinates into scaled 2D screen coordinates (`X, Y, W`).
+* **The Painter's Algorithm & Curvature**: Track corners are generated procedurally by accumulating curvature inputs into an X-axis offset. The track is then rendered strictly back-to-front using low-level trapezoidal quadrilateral drawing to ensure perfectly overlapping asphalt and rumble strips.
+* **Centrifugal Physics & Lerp Friction**: Drifting physics are mathematically simulated by calculating the angular difference between the road's true compass heading and the car's steering angle. This angle difference is multiplied by velocity to push the car laterally. To prevent endless spinning, the steering angle is continuously pulled back to center using linear interpolation (lerping), simulating tire friction.
+* **Dynamic Memory Management**: Standard vectors (`std::vector`) were bypassed entirely in favor of a custom, generic `dynamic_array<T>` template class that manually handles heap memory allocation, capacity resizing, and element destruction for the track and entity data.
+* **JSON State Serialization**: Game state persistence is achieved through dynamic JSON serialization. The application dynamically constructs and parses nested JSON trees encompassing primitive variables (coordinates, timers) and array entities (100+ coins, obstacles, enemy cars), allowing flawless saving and loading of the simulation state.
+* **Dynamic Camera Viewport**: The 2D Practice Mode implements a framerate-independent camera that renders the entire world to an invisible, off-screen bitmap buffer. It then calculates a target offset vector clamped to the boundaries of the map and renders a zoomed viewport of the buffer directly to the player's screen.
+* **Algorithmic GPS Minimap**: The top-down HUD minimap is not a static image. It is mathematically plotted during initialization by iterating through the 5,000 track segments, applying sine/cosine to the global angle, and strictly scaling the resulting point cloud into a 150x150 pixel overlay.
 
 ## 🎮 Controls
 
