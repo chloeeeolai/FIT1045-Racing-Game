@@ -67,3 +67,18 @@ This project relies on the **SplashKit** library. Ensure you have the SplashKit 
     ```bash
     ./racing
     ```
+
+## 🧪 Running Unit Tests
+
+The game includes a comprehensive suite of unit tests built using the **Catch2** framework, validating the core math, state, and perspective projection logic.
+
+1. **Compile the Tests**:
+   Compile the test file alongside the Catch2 amalgamated source.
+   ```bash
+   clang++ racing-game-test.cpp catch_amalgamated.cpp -o test -l splashkit -Wall
+   ```
+2. **Run the Test Suite**:
+   Execute the compiled test binary.
+   ```bash
+   ./test
+   ```
