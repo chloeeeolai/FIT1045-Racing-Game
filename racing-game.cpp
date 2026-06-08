@@ -149,6 +149,7 @@ public:
     PlayerStatus()
     {
         lives = 3;
+        was_on_grass = false;
     }
 
     /**
@@ -1530,6 +1531,9 @@ void handle_racing_mode(game_state &state, RacingGame *&racing)
  * The main entry point of the application.
  * Initializes the game window, sets up the game loop, and handles state transitions.
  */
+// Prevents compiling the game's main() function when running tests (if not defined)
+// Defining TEST_MODE in the test file ignores this block, avoiding "multiple definition" errors.
+#ifndef TEST_MODE
 int main()
 {
     open_window("Chloe's Racing Game", SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -1563,3 +1567,4 @@ int main()
         refresh_screen(60);
     }
 }
+#endif
